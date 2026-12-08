@@ -8,6 +8,7 @@
   "aws_iam_role_policy": 15,
   "aws_s3_bucket": 1,
   "aws_s3_bucket_lifecycle_configuration": 1,
+  "aws_s3_bucket_policy": 1,
   "aws_s3_bucket_public_access_block": 1,
   "aws_s3_bucket_server_side_encryption_configuration": 1,
   "aws_s3_bucket_versioning": 1,
@@ -16,7 +17,7 @@
   "aws_secretsmanager_secret_version": 1,
   "random_password": 1
  },
- "resources_total": 70,
+ "resources_total": 71,
  "data_sources_by_type": {
   "aws_caller_identity": 1,
   "aws_iam_policy_document": 4,

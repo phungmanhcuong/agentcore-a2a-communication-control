@@ -142,7 +142,7 @@ Limits, stated plainly:
 | Mutants | `bash scripts/mutants.sh` (`docs/results/mutants.txt`) | 26 of 26 killed, 0 survivors (was 20: +T1 server skips token check, T2 requirement ignored, T3 client omits header, T4 Terraform stops requiring, T5 token in env, T6 secret right widened) |
 | `terraform test` | `scripts/tf_test.sh` | 5 passed, 0 failed (new run: runtime requires the token, names the secret, never carries the value; secret holds the generated token; base role: `ReadRunToken` limited to the one secret) |
 | Terraform | `fmt -check -recursive`; `init -backend=false` + `validate`; `tflint`; `checkov -d infra` | rc 0; valid; rc 0; 61 passed, 0 failed, 10 skipped (was 8: two inline skips for the new secret, each with a reason) |
-| Resources | `scripts/count_resources.py` | 70 (was 67: + random_password, secretsmanager_secret, secretsmanager_secret_version); the `random` provider (~> 3.6) is new in `infra/.terraform.lock.hcl` |
+| Resources | `scripts/count_resources.py` | 71 (was 70: + aws_s3_bucket_policy for HTTPS only; before that 67: + random_password, secretsmanager_secret, secretsmanager_secret_version); the `random` provider (~> 3.6) is new in `infra/.terraform.lock.hcl` |
 
 ## Fix round 2026-10-10 on 28ccbca (run token)
 | Gap | Fix | Evidence |
@@ -159,5 +159,5 @@ Limits, stated plainly:
 | `terraform test` | 5 passed, 0 failed |
 | fmt, validate, tflint | rc 0; valid; rc 0 |
 | checkov | 61 passed, 0 failed, 10 skipped |
-| Resources | 70 |
+| Resources | 71 |
 | ruff | pass |

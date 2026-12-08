@@ -55,7 +55,8 @@ def scrub_aws_env(env: dict[str, str]) -> dict[str, str]:
     return out
 
 
-DEFAULT_RUNS = Path(os.environ.get("ACT_RUNS_DIR", "/tmp/act-teams/runs"))
+# Not a fixed path under /tmp: another local user could create it first (or a link in its place).
+DEFAULT_RUNS = Path(os.environ.get("ACT_RUNS_DIR") or Path.home() / ".cache" / "act-teams" / "runs")
 
 
 def free_ports(n: int) -> list[int]:

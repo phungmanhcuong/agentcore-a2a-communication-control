@@ -28,7 +28,7 @@ def test_resource_count_by_type():
     )  # 9 base + one invoke policy for each of the 6 agents that has allowed peers (reviewers have none)
     assert r["aws_s3_object"] == 1 + 9 and r["aws_secretsmanager_secret"] == 2
     assert r["random_password"] == r["aws_secretsmanager_secret_version"] == 1  # the run token
-    assert out["resources_total"] == sum(r.values()) == 70
+    assert out["resources_total"] == sum(r.values()) == 71   # 70 + the HTTPS-only bucket policy
 
 
 def test_counter_stops_on_an_expression_it_does_not_understand(tmp_path):  # must-fail control
