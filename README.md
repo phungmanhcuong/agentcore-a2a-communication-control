@@ -105,6 +105,10 @@ Deploy (us-east-1; needs the permissions boundary and the invoker role named in 
 3. Put the OpenRouter key into the created secret out of band: `aws secretsmanager put-secret-value --secret-id <id> --secret-string file://<keyfile>`. Never in Terraform.
 4. Test, then `terraform destroy`.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup and the checks. Security: [SECURITY.md](SECURITY.md).
+
 ## Layout
 
 * `team.yaml`: the one config (rules, roles, models, runtime limits).
